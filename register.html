@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Transport Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="login-container">
+  <h2>Register New Admin</h2>
+  <form id="registerForm">
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="login.html">Login here</a></p>
+</div>
+
+<script>
+const registerForm = document.getElementById('registerForm');
+registerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    const username = document.getElementById('username').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmPassword = document.getElementById('confirmPassword').value;
+
+    if(password !== confirmPassword){
+        alert("❌ Passwords do not match!");
+        return;
+    }
+
+    fetch('save_register.php',{
+      method:'POST',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:`username=${username}&email=${email}&password=${password}`
+    }).then(res=>res.text()).then(data=>{
+      alert(data);
+      window.location.href = "login.html";
+    });
+});
+</script>
+</body>
+</html>
+
+<style>
+    /* ------------------ Global ------------------ */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', 'Segoe UI', Arial, sans-serif; }
+body {
+  background: linear-gradient(135deg, #f0f4f8 0%, #dbeafe 100%);
+  min-height: 100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  transition: background 0.4s;
+}
+
+/* ------------------ Container (Login/Register) ------------------ */
+.login-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 45px 30px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 22px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.login-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.login-container h2 {
+  color: #8b5cf6;
+  font-size: 28px;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+/* ------------------ Input Fields ------------------ */
+.login-container input {
+  width: 90%;
+  padding: 14px 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  border: 1.5px solid #c7d2fe;
+  font-size: 16px;
+  transition: 0.3s;
+}
+.login-container input:focus {
+  border-color: #8b5cf6;
+  outline: none;
+  box-shadow: 0 0 8px rgba(139,92,246,0.2);
+}
+
+/* ------------------ Buttons ------------------ */
+.login-container button {
+  width: 60%;
+  padding: 14px;
+  margin-top: 15px;
+  border:none;
+  border-radius: 14px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg,#8b5cf6 0%,#06b6d4 100%);
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 18px rgba(139,92,246,0.3);
+}
+.login-container button:hover {
+  background: linear-gradient(90deg,#06b6d4 0%,#8b5cf6 100%);
+  box-shadow: 0 8px 25px rgba(139,92,246,0.4);
+}
+
+/* ------------------ Links ------------------ */
+.login-container p {
+  margin-top: 18px;
+  font-size: 15px;
+  color: #1e293b;
+}
+.login-container a {
+  color: #8b5cf6;
+  font-weight: 500;
+  transition: 0.3s;
+}
+.login-container a:hover {
+  text-decoration: underline;
+  color: #06b6d4;
+}
+
+/* ------------------ Responsive ------------------ */
+@media (max-width: 500px) {
+  .login-container { padding: 30px 15px; width: 95%; }
+  .login-container button { width: 100%; }
+  .login-container input { width: 100%; }
+}
+
+</style>
+</html>

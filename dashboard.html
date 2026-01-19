@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transport Tracker Dashboard</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">🚍 Transport Tracker</div>
+  <div class="nav-links" id="vehicleList"></div>
+  <button onclick="window.location.href='booking.php'" class="register-btn">Bokking Now</button>
+</nav>
+
+<!-- Search Bars -->
+<div class="search-bar">
+  <select id="busSearch">
+    <option value="">Select Vehicle ID</option>
+  </select>
+  <select id="locationSearch">
+    <option value="">Select Location</option>
+  </select>
+  <button onclick="searchBoth()">Search</button>
+</div>
+
+<!-- Main Layout -->
+<div class="container">
+  <div class="sidebar">
+    <div class="info-panel" id="vehicleInfo">
+      <h2>Vehicle Details</h2>
+      <p>Select vehicle or location to view details here.</p>
+    </div>
+  </div>
+
+  <div class="map-container">
+    <div id="map"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
